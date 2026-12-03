@@ -27,7 +27,7 @@ ARG CADDY_VERSION=2.11.9
 # machine's own architecture instead of under emulation. The builder image is
 # pinned by digest because it brings xcaddy, which resolves the modules. Raise
 # its tag together with CADDY_VERSION.
-FROM --platform=$BUILDPLATFORM caddy:2.11.9-builder-alpine@sha256:646fee578e680989ca5c7fd1ce6f1de574d19fd71ef2221810cc0510a9f40c86 AS build
+FROM --platform=$BUILDPLATFORM caddy:2.11.9-builder-alpine@sha256:86e132d1d6db8850352b2dbc15f82a4cb25363ac305ee41e11405873e5931f37 AS build
 ARG CADDY_VERSION
 ARG TARGETOS
 ARG TARGETARCH
