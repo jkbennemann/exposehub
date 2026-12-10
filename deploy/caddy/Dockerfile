@@ -52,7 +52,7 @@ RUN GOOS=$TARGETOS GOARCH=$TARGETARCH CGO_ENABLED=0 XCADDY_SETCAP=0 xcaddy build
 # bind ports below 1024 inside a container anyway
 # (net.ipv4.ip_unprivileged_port_start=0), so this binary carries none and
 # runs as an ordinary user.
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk add --no-cache ca-certificates mailcap tzdata \
     && addgroup -S -g 1000 caddy \
     && adduser -S -D -H -u 1000 -G caddy -s /sbin/nologin caddy \
