@@ -27,7 +27,7 @@ ARG CADDY_VERSION=2.11.9
 # machine's own architecture instead of under emulation. The builder image is
 # pinned by digest because it brings xcaddy, which resolves the modules. Raise
 # its tag together with CADDY_VERSION.
-FROM --platform=$BUILDPLATFORM caddy:2.11.9-builder-alpine@sha256:646fee578e680989ca5c7fd1ce6f1de574d19fd71ef2221810cc0510a9f40c86 AS build
+FROM --platform=$BUILDPLATFORM caddy:2.11.9-builder-alpine@sha256:9b3b78b3c3217d80a9c3b1ed0bef225f88a08b13b6ab49d2acb9c25236ce2d8b AS build
 ARG CADDY_VERSION
 ARG TARGETOS
 ARG TARGETARCH
@@ -52,7 +52,7 @@ RUN GOOS=$TARGETOS GOARCH=$TARGETARCH CGO_ENABLED=0 XCADDY_SETCAP=0 xcaddy build
 # bind ports below 1024 inside a container anyway
 # (net.ipv4.ip_unprivileged_port_start=0), so this binary carries none and
 # runs as an ordinary user.
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk add --no-cache ca-certificates mailcap tzdata \
     && addgroup -S -g 1000 caddy \
     && adduser -S -D -H -u 1000 -G caddy -s /sbin/nologin caddy \
